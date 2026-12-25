@@ -1,4 +1,4 @@
-﻿using RoR2;
+using RoR2;
 using UnityEngine;
 
 namespace MSU
@@ -10,6 +10,7 @@ namespace MSU
     {
         private PickupDisplay _display;
         private GameObject _vfxInstance;
+        
         private void Awake()
         {
             _display = GetComponent<PickupDisplay>();
@@ -22,6 +23,9 @@ namespace MSU
         {
             if (!_display)
                 return;
+            
+            if(_vfxInstance)
+                Destroy(_vfxInstance);
 
             PickupDef def = PickupCatalog.GetPickupDef(_display.GetPickupIndex());
             if (def == null)
