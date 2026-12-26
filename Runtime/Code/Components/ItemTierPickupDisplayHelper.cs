@@ -32,7 +32,7 @@ namespace MSU
                 return;
 
             ItemTier tier = def.itemTier;
-            if (tier > ItemTier.AssignedAtRuntime)
+            if (tier > ItemTier.AssignedAtRuntime && def.itemIndex != ItemIndex.None)
             {
                 ItemTierDef tierDef = ItemTierCatalog.GetItemTierDef(tier);
                 if (tierDef && ItemTierModule._itemTierToPickupFX.TryGetValue(tierDef, out var prefab))

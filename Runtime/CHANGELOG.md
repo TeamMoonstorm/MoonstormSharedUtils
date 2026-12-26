@@ -1,3 +1,7 @@
+# '2.6.4' - Hotfix 2 Electric Boogaloo
+* Fixed an NRE on ``DestroyModel`` when a custom item tier was added using MSU's systems and a pickup didn't run ``RebuildModel`` beforehand.
+* Fixed custom item tier VFX not properly clearing on the pickup changing and added a check to ensure the ItemIndex was valid
+
 # '2.6.3' - Hotfix
 
 * Fixed an issue where sometimes cards added by the ``MonsterCardProvider``and the ``InteractableCardProvider`` would create cateogires with weight 0 under specific circumstances.
