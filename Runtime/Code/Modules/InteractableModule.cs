@@ -1,4 +1,4 @@
-﻿using BepInEx;
+using BepInEx;
 using R2API;
 using RoR2;
 using System;
@@ -223,7 +223,10 @@ namespace MSU
 
         private static void AddCustomInteractables(DccsPool pool, DirectorAPI.StageInfo stageInfo)
         {
-            DirectorCardCategorySelection firstCategorySelection = null;
+            DirectorCardCategorySelection firstCategorySelection = null; 
+            
+            if (pool?.poolCategories == null) return;
+            
             foreach(var poolCategory in pool.poolCategories)
             {
                 foreach(var alwaysIncluded in poolCategory.alwaysIncluded)
@@ -238,6 +241,8 @@ namespace MSU
                 if (firstCategorySelection)
                     break;
             }
+            
+            if (firstCategorySelection == null) return;
 
             foreach (var interactableCardProvider in _interactableCardProviders)
             {
