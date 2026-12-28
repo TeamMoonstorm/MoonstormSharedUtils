@@ -1,4 +1,4 @@
-﻿using BepInEx;
+using BepInEx;
 using R2API;
 using RoR2;
 using System;
@@ -105,8 +105,8 @@ namespace MSU
                 yield break;
             }
             Run.onRunStartGlobal += BuildDropTable;
-            On.RoR2.PickupDisplay.DestroyModel += DestroyCustomModel;
             On.RoR2.PickupDisplay.RebuildModel += RebuildCustomModel;
+            On.RoR2.PickupDisplay.DestroyModel += DestroyCustomModel;
         }
 
         private static void RebuildCustomModel(On.RoR2.PickupDisplay.orig_RebuildModel orig, PickupDisplay self, GameObject modelObjectOverride)
@@ -124,9 +124,10 @@ namespace MSU
                 return;
             }
 
-            var component = self.gameObject.EnsureComponent<ItemTierPickupDisplayHelper>();
+            var component = self.gameObject.TryGetComponent(out ItemTierPickupDisplayHelper itemTierPickupDisplayHelper);
             orig(self);
-            component.DestroyCustomModel();
+            if(component)
+                itemTierPickupDisplayHelper.DestroyCustomModel();
         }
 
         private static void BuildDropTable(Run obj)
